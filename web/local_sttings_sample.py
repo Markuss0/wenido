@@ -7,6 +7,10 @@ TIME_ZONE = 'UTC'
 
 ALLOWED_HOSTS = ['YOUR_HOST']
 
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:3000",
+]
+
 INSTALLED_APPS = [
     # Project applications
     'products.apps.ProductsConfig',
@@ -34,6 +38,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
 ]
 
 DATABASES = {

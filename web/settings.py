@@ -75,7 +75,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'web.debug_permission_middleware.DebugPermissionMiddleware'
+    'web.debug_permission_middleware.DebugPermissionMiddleware',
+    'allauth.account.middleware.AccountMiddleware',  # Add this line
 ]
 
 ROOT_URLCONF = 'web.urls'
@@ -108,7 +109,7 @@ DATABASES = {
         "NAME": os.environ.get("SQL_NAME", "wenido"),
         "USER": os.environ.get("SQL_USER", "bokibl"),
         "": os.environ.get("SQL_", ""),
-        "HOST": os.environ.get("SQL_HOST", "db"),  # Use the Docker service name 'db'
+        "HOST": os.environ.get("SQL_HOST", "localhost"),  # Use the Docker service name 'db'
         "PORT": os.environ.get("SQL_PORT", "5432"),
     }
 }
@@ -132,6 +133,11 @@ AUTH__VALIDATORS = [
     },
 ]
 
+
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:3000",
+    "http://localhost:5000",
+]
 
 # Internationalization
 # https://docs.djangoproject.com/en/2.2/topics/i18n/
