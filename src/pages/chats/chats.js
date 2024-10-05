@@ -12,7 +12,10 @@ import Avatar from '@material-ui/core/Avatar';
 import Fab from '@material-ui/core/Fab';
 import SendIcon from '@material-ui/icons/Send';
 import AddIcon from '@material-ui/icons/Add';
-import {Dialog, DialogTitle, DialogContent} from '@mui/material';
+import Dialog from '@material-ui/core/Dialog';
+import DialogTitle from '@material-ui/core/DialogTitle';
+import DialogContent from '@material-ui/core/DialogContent';
+import Button from "@material-ui/core/Button";
 import ListItemAvatar from '@material-ui/core/ListItemAvatar';
 import { useDispatch, useSelector } from "react-redux";
 import { connect } from "react-redux";
@@ -40,20 +43,40 @@ const useStyles = makeStyles({
     }
 });
 
-const [open, setOpen] = useState(false);
-const [searchTerm, setSearchTerm] = useState('');
-const mockusers = [
-    { id: 1, name: 'Alice' },
-    { id: 2, name: 'Bob' },
-    { id: 3, name: 'Charlie' },
-  ];
-  const filteredUsers = mockusers.filter(user =>
-    user.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+
+
 // window.location.reload();
 
 const Chat = (props) => {
-
+    const [open, setOpen] = useState(false);
+    const [searchTerm, setSearchTerm] = useState('');
+    const mockusers = [
+        { id: 1, name: 'Alice Johnson', photo: 'https://i.pravatar.cc/150?img=1' },
+        { id: 2, name: 'Bob Smith', photo: 'https://i.pravatar.cc/150?img=2' },
+        { id: 3, name: 'Charlie Brown', photo: 'https://i.pravatar.cc/150?img=3' },
+        { id: 4, name: 'Diana Prince', photo: 'https://i.pravatar.cc/150?img=4' },
+        { id: 5, name: 'Ethan Hunt', photo: 'https://i.pravatar.cc/150?img=5' },
+        { id: 6, name: 'Fiona Gallagher', photo: 'https://i.pravatar.cc/150?img=6' },
+        { id: 7, name: 'George Clooney', photo: 'https://i.pravatar.cc/150?img=7' },
+        { id: 8, name: 'Hannah Montana', photo: 'https://i.pravatar.cc/150?img=8' },
+        { id: 9, name: 'Ian Malcolm', photo: 'https://i.pravatar.cc/150?img=9' },
+        { id: 10, name: 'Julia Roberts', photo: 'https://i.pravatar.cc/150?img=10' },
+        { id: 11, name: 'Kevin Hart', photo: 'https://i.pravatar.cc/150?img=11' },
+        { id: 12, name: 'Laura Croft', photo: 'https://i.pravatar.cc/150?img=12' },
+        { id: 13, name: 'Mike Wazowski', photo: 'https://i.pravatar.cc/150?img=13' },
+        { id: 14, name: 'Nina Simone', photo: 'https://i.pravatar.cc/150?img=14' },
+        { id: 15, name: 'Oscar Wilde', photo: 'https://i.pravatar.cc/150?img=15' },
+        { id: 16, name: 'Penny Lane', photo: 'https://i.pravatar.cc/150?img=16' },
+        { id: 17, name: 'Quincy Jones', photo: 'https://i.pravatar.cc/150?img=17' },
+        { id: 18, name: 'Rita Hayworth', photo: 'https://i.pravatar.cc/150?img=18' },
+        { id: 19, name: 'Sam Winchester', photo: 'https://i.pravatar.cc/150?img=19' },
+        { id: 20, name: 'Tina Fey', photo: 'https://i.pravatar.cc/150?img=20' },
+      ];
+      
+      const filteredUsers = mockusers.filter(user =>
+        user.name.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+    const [selectedUsers, setSelectedUsers] = useState([]);
 
     var elem = document.querySelector("#root > div > div.px-6.min-h-screen > div > div.MuiPaper-root.MuiGrid-root.makeStyles-chatSection-15.MuiGrid-container.MuiPaper-elevation1.MuiPaper-rounded > div.MuiGrid-root.makeStyles-borderRight500-17.MuiGrid-item.MuiGrid-grid-xs-2 > ul:nth-child(4) > div:nth-child(1)");
     useEffect(() => {
@@ -162,6 +185,36 @@ const Chat = (props) => {
     const handleClose = () => {
         setOpen(false);
       };
+     // Add user to selected users
+     const handleUserSelect = (user) => {
+        if (!selectedUsers.some(selectedUser => selectedUser.id === user.id)) {
+          setSelectedUsers([...selectedUsers, user]);
+          setSearchTerm(''); // Clear search term after selection
+        }
+      };
+
+      const handleUserRemove = (user) => {
+        setSelectedUsers(selectedUsers.filter((selectedUser) => selectedUser.id !== user.id));
+      };
+
+    // Handle OK button click
+    const handleOkClick = () => {
+        // You can handle the selected users as needed
+        console.log("Selected Users:", selectedUsers);
+        handleClose();
+    };
+
+    const handleInputChange = (e) => {
+        setSearchTerm(searchTerm + e.key);
+    };
+
+    // Handle removal of a user from the selected users
+    const handleKeyPress = (e) => {
+        /*if (e.key === 'Backspace' && searchTerm.trim() === '') {
+          // Remove last selected user on backspace if input is empty
+          setSelectedUsers(selectedUsers.slice(0, -1));
+        }*/
+    };
 
     return (
         <div style={{ marginTop: '1.5%' }}>
@@ -229,13 +282,24 @@ const Chat = (props) => {
                     
                     <Fab color="primary" aria-label="user_add" onClick={addUser} style={{ marginLeft: '10px' }}><AddIcon/></Fab>
                     <Dialog open={open} onClose={handleClose}>
-                        <DialogTitle>Search for Users</DialogTitle>
+                        <DialogTitle>Start a groupchat</DialogTitle>
                         <DialogContent>
+                        {/* Display selected users */}
+                        <div style={{ marginTop: '16px' }}>
+                            <strong>Selected Users:</strong>
+                            <ul>
+                            {selectedUsers.map((user) => (
+                                <li key={user.id} onClick={() => handleUserRemove(user)} style={{ cursor: 'pointer', color: 'blue' }}>
+                                {user.name} (Click to remove)
+                                </li>
+                            ))}
+                            </ul>
+                        </div>
                         {/* Search Input */}
                         <TextField
                             label="Search Users"
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
+                            value={searchTerm} // Shows the current search term
+                            onChange={(e) => setSearchTerm(e.target.value)} // Update search term
                             fullWidth
                             margin="normal"
                         />
@@ -243,12 +307,19 @@ const Chat = (props) => {
                         {/* List of filtered users */}
                         <List>
                             {filteredUsers.map((user) => (
-                            <ListItem button key={user.id}>
-                                {user.name}
+                            <ListItem button key={user.id} onClick={() => handleUserSelect(user)}>
+                                <ListItemText primary={user.name} />
                             </ListItem>
                             ))}
                         </List>
+
+                        
                         </DialogContent>
+                        <div style={{ padding: '16px', textAlign: 'right' }}>
+                        <Button onClick={handleOkClick} color="primary">
+                            OK
+                        </Button>
+                        </div>
                     </Dialog>
                 </Grid>
                 
