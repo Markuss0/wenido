@@ -11,6 +11,8 @@ import ListItemText from '@material-ui/core/ListItemText';
 import Avatar from '@material-ui/core/Avatar';
 import Fab from '@material-ui/core/Fab';
 import SendIcon from '@material-ui/icons/Send';
+import AddIcon from '@material-ui/icons/Add';
+import {Dialog, DialogTitle, DialogContent} from '@mui/material';
 import ListItemAvatar from '@material-ui/core/ListItemAvatar';
 import { useDispatch, useSelector } from "react-redux";
 import { connect } from "react-redux";
@@ -38,7 +40,16 @@ const useStyles = makeStyles({
     }
 });
 
-
+const [open, setOpen] = useState(false);
+const [searchTerm, setSearchTerm] = useState('');
+const mockusers = [
+    { id: 1, name: 'Alice' },
+    { id: 2, name: 'Bob' },
+    { id: 3, name: 'Charlie' },
+  ];
+  const filteredUsers = mockusers.filter(user =>
+    user.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 // window.location.reload();
 
 const Chat = (props) => {
@@ -145,6 +156,13 @@ const Chat = (props) => {
         return str;
     }
 
+    const addUser = () => {
+        setOpen(true);
+    }
+    const handleClose = () => {
+        setOpen(false);
+      };
+
     return (
         <div style={{ marginTop: '1.5%' }}>
             <Grid container>
@@ -208,7 +226,32 @@ const Chat = (props) => {
                             </ListItem>
                         ))}
                     </List>
+                    
+                    <Fab color="primary" aria-label="user_add" onClick={addUser} style={{ marginLeft: '10px' }}><AddIcon/></Fab>
+                    <Dialog open={open} onClose={handleClose}>
+                        <DialogTitle>Search for Users</DialogTitle>
+                        <DialogContent>
+                        {/* Search Input */}
+                        <TextField
+                            label="Search Users"
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                            fullWidth
+                            margin="normal"
+                        />
+
+                        {/* List of filtered users */}
+                        <List>
+                            {filteredUsers.map((user) => (
+                            <ListItem button key={user.id}>
+                                {user.name}
+                            </ListItem>
+                            ))}
+                        </List>
+                        </DialogContent>
+                    </Dialog>
                 </Grid>
+                
                 <Grid item md={10} xs={12} >
                     <Grid container>
                         <Grid item md={12} xs={12} >
