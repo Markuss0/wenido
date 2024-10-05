@@ -36,8 +36,11 @@ import {
           addNotif({
               message: `Connect Server is faild!`,
               options: { variant: "error" }
+              
           })
+          
       );
+      console.log('this is error:', error, newMessage)
       })
   }
   export const ReadMessages = (readedMessage) => dispatch => {

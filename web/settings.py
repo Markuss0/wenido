@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     #social auth
     'django.contrib.sites',
     'social_django',
+    'corsheaders',
     #my app
     'rest_framework',
     'products.apps.ProductsConfig',
@@ -68,6 +69,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',  # Add this line at the top
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -133,10 +135,28 @@ AUTH__VALIDATORS = [
     },
 ]
 
+CORS_ALLOW_CREDENTIALS = True
+CORS_ALLOW_HEADERS = [
+    'authorization',
+    'content-type',
+    'x-csrftoken',
+    # any other headers your application uses
+]
+
+# Allow specific methods
+CORS_ALLOW_METHODS = [
+    'GET',
+    'POST',
+    'PUT',
+    'PATCH',
+    'DELETE',
+    'OPTIONS',
+]
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://localhost:5000",
+    "http://localhost:8000"
 ]
 
 # Internationalization
@@ -217,7 +237,9 @@ LOGIN_REDIRECT_URL = "/"
 # CSRF token
 
 CSRF_COOKIE_NAME = "XSRF-TOKEN"
-
+CSRF_TRUSTED_ORIGINS = [
+    "http://localhost:3000",
+]
 # Local settings for production
 
 try:
