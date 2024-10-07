@@ -3,6 +3,7 @@ import {
     START_LOADING_UI,
     STOP_LOADING_UI,
     FETCH_NEWMESSAGE,
+    FETCH_USERS,
     
   } from '../types';
   import axios from "axios";
@@ -15,6 +16,17 @@ import {
       .get("/api/chat/",)
       .then(response => {
         dispatch({ type: FETCH_CHAT, payload: response.data });
+        // dispatch({ type: STOP_LOADING_UI });
+      })
+  };
+
+  export const fetchUsers = () => dispatch => {
+    
+    // dispatch({ type: START_LOADING_UI });
+    axios
+      .get("/api/auth/allusers/",)
+      .then(response => {
+        dispatch({ type: FETCH_USERS, payload: response.data });
         // dispatch({ type: STOP_LOADING_UI });
       })
   };

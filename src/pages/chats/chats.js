@@ -20,7 +20,7 @@ import ListItemAvatar from '@material-ui/core/ListItemAvatar';
 import { useDispatch, useSelector } from "react-redux";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { fetchChats, SaveChat, ReadMessages } from "../../redux/actions/chatActions";
+import { fetchChats,fetchUsers, SaveChat, ReadMessages } from "../../redux/actions/chatActions";
 import * as actionCreators from "../../redux/actions/chatActions";
 
 const useStyles = makeStyles({
@@ -50,31 +50,11 @@ const useStyles = makeStyles({
 const Chat = (props) => {
     const [open, setOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
-    const mockusers = [
-        { id: 1, name: 'Alice Johnson', photo: 'https://i.pravatar.cc/150?img=1' },
-        { id: 2, name: 'Bob Smith', photo: 'https://i.pravatar.cc/150?img=2' },
-        { id: 3, name: 'Charlie Brown', photo: 'https://i.pravatar.cc/150?img=3' },
-        { id: 4, name: 'Diana Prince', photo: 'https://i.pravatar.cc/150?img=4' },
-        { id: 5, name: 'Ethan Hunt', photo: 'https://i.pravatar.cc/150?img=5' },
-        { id: 6, name: 'Fiona Gallagher', photo: 'https://i.pravatar.cc/150?img=6' },
-        { id: 7, name: 'George Clooney', photo: 'https://i.pravatar.cc/150?img=7' },
-        { id: 8, name: 'Hannah Montana', photo: 'https://i.pravatar.cc/150?img=8' },
-        { id: 9, name: 'Ian Malcolm', photo: 'https://i.pravatar.cc/150?img=9' },
-        { id: 10, name: 'Julia Roberts', photo: 'https://i.pravatar.cc/150?img=10' },
-        { id: 11, name: 'Kevin Hart', photo: 'https://i.pravatar.cc/150?img=11' },
-        { id: 12, name: 'Laura Croft', photo: 'https://i.pravatar.cc/150?img=12' },
-        { id: 13, name: 'Mike Wazowski', photo: 'https://i.pravatar.cc/150?img=13' },
-        { id: 14, name: 'Nina Simone', photo: 'https://i.pravatar.cc/150?img=14' },
-        { id: 15, name: 'Oscar Wilde', photo: 'https://i.pravatar.cc/150?img=15' },
-        { id: 16, name: 'Penny Lane', photo: 'https://i.pravatar.cc/150?img=16' },
-        { id: 17, name: 'Quincy Jones', photo: 'https://i.pravatar.cc/150?img=17' },
-        { id: 18, name: 'Rita Hayworth', photo: 'https://i.pravatar.cc/150?img=18' },
-        { id: 19, name: 'Sam Winchester', photo: 'https://i.pravatar.cc/150?img=19' },
-        { id: 20, name: 'Tina Fey', photo: 'https://i.pravatar.cc/150?img=20' },
-      ];
+
+    const allUsers = useSelector(state => state.admin.users);
       
-      const filteredUsers = mockusers.filter(user =>
-        user.name.toLowerCase().includes(searchTerm.toLowerCase())
+      const filteredUsers = allUsers.filter(user =>
+        (user.first_name + " " + user.last_name).toLowerCase().includes(searchTerm.toLowerCase())
       );
     const [selectedUsers, setSelectedUsers] = useState([]);
 
@@ -111,6 +91,13 @@ const Chat = (props) => {
     useEffect(() => {
         dispatch(fetchChats());
     }, []);
+    useEffect(() => {
+        dispatch(fetchUsers());
+    }, []);
+
+    useEffect(()=> {
+        console.log(allUsers)
+    }, [allUsers]);
 
     useEffect(() => {
         if (cur_user != null) {
@@ -216,6 +203,8 @@ const Chat = (props) => {
         }*/
     };
 
+    
+    
     return (
         <div style={{ marginTop: '1.5%' }}>
             <Grid container>
@@ -290,7 +279,7 @@ const Chat = (props) => {
                             <ul>
                             {selectedUsers.map((user) => (
                                 <li key={user.id} onClick={() => handleUserRemove(user)} style={{ cursor: 'pointer', color: 'blue' }}>
-                                {user.name} (Click to remove)
+                                {user.first_name+ " " + user.last_name} (Click to remove)
                                 </li>
                             ))}
                             </ul>
@@ -308,7 +297,7 @@ const Chat = (props) => {
                         <List>
                             {filteredUsers.map((user) => (
                             <ListItem button key={user.id} onClick={() => handleUserSelect(user)}>
-                                <ListItemText primary={user.name} />
+                                <ListItemText primary={user.first_name + " " + user.last_name} />
                             </ListItem>
                             ))}
                         </List>
