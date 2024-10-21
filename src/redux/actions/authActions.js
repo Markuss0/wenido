@@ -4,6 +4,7 @@ import { addNotif } from "./notifActions";
 import {
   AUTH_FAIL,
   AUTH_SUCCESS,
+  AUTH_PENDING, 
   START_LOADING_UI,
   STOP_LOADING_UI,
   START_LOADING_BUTTON,
@@ -58,13 +59,14 @@ export const register = (user, setErrors, resetForm) => dispatch => {
   axios
     .post("/api/auth/register/", user)
     .then(response => {
-      dispatch({ type: AUTH_SUCCESS, payload: response.data });
+      dispatch({ type: AUTH_PENDING, payload: response.data });
       dispatch({ type: STOP_LOADING_BUTTON });
       if (resetForm)
         resetForm();
-      dispatch(addNotif({ message: "Your account registered successfully" }));
+      dispatch(addNotif({ message: "Verification Email sent." }));
     })
     .catch(error => {
+      console.log("ERROR: ", error)
       dispatch({ type: AUTH_FAIL });
       if (setErrors)
         setErrors(error.response.data);

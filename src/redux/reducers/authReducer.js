@@ -1,6 +1,7 @@
 import {
   AUTH_FAIL,
   AUTH_SUCCESS,
+  AUTH_PENDING,
   REMOVE_FROM_CART,
   ADD_TO_CART,
   CREATE_ORDER
@@ -22,6 +23,11 @@ export default (state = initialState, action) => {
         user: payload,
       };
     case AUTH_FAIL:
+      return {
+        isAuthenticated: false,
+        user: null
+      };
+    case AUTH_PENDING:
       return {
         isAuthenticated: false,
         user: null
