@@ -56,14 +56,34 @@ export const login = (user, setErrors, resetForm) => (dispatch, getState) => {
 
 export const register = (user, setErrors, resetForm) => dispatch => {
   dispatch({ type: START_LOADING_BUTTON });
+ 
   axios
     .post("/api/auth/register/", user)
     .then(response => {
       dispatch({ type: AUTH_PENDING, payload: response.data });
+      try {
+        // 1. Post registration data to the backend
+        const response = fetch('/api/sendVerificationEmail', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(user.email),
+        });
+    
+      } catch (error) {
+        dispatch({ type: AUTH_FAIL });
+      }
       dispatch({ type: STOP_LOADING_BUTTON });
       if (resetForm)
         resetForm();
+      axios.
+        post("/api/auth/sendVerificationEmail/", {email: user.email})
+        .then(response => {
+          console.log(response)
+        })
       dispatch(addNotif({ message: "Verification Email sent." }));
+      
     })
     .catch(error => {
       console.log("ERROR: ", error)

@@ -11,4 +11,6 @@ urlpatterns = [
     path('request-reset-email/', views.RequestPasswordResetEmail.as_view(), name='request-reset-email'),
     path('allusers/', views.AllUsersView.as_view(), name='allusers'),
     path('deleteuser/', views.DeleteUserView.as_view(), name='deleteuser'),
+    path('sendVerificationEmail/', views.SendVerificationEmail.as_view(), name='send-verification-email')
+    
 ]

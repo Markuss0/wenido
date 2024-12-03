@@ -27,6 +27,7 @@
     "material-table": "^1.69.0",
     "medium-zoom": "^1.0.6",
     "moment": "^2.27.0",
+    "nodemailer": "^6.9.15",
     "notistack": "^0.9.17",
     "query-string": "^6.13.1",
     "react": "^16.13.1",
@@ -83,4 +84,5 @@
     ]
   },
   "proxy": "http://localhost:5000"
+  
 }
