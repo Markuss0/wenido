@@ -28,7 +28,7 @@ DEBUG = int(os.environ.get("DEBUG", default=1))
 ALLOWED_HOSTS = [
     'localhost',
 'www.wenido.com',
-'wenido.com'
+'wenido.com','192.168.1.105','127.0.0.1', '178.112.139.76'
 ]
 
 
@@ -78,7 +78,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'web.debug_permission_middleware.DebugPermissionMiddleware',
-    'allauth.account.middleware.AccountMiddleware',  # Add this line
+    
 ]
 
 ROOT_URLCONF = 'web.urls'
@@ -111,7 +111,7 @@ DATABASES = {
         "NAME": os.environ.get("SQL_NAME", "wenido"),
         "USER": os.environ.get("SQL_USER", "bokibl"),
         "": os.environ.get("SQL_", ""),
-        "HOST": os.environ.get("SQL_HOST", "localhost"),  # Use the Docker service name 'db'
+        "HOST": os.environ.get("SQL_HOST", "db"),  # Use the Docker service name 'db'
         "PORT": os.environ.get("SQL_PORT", "5432"),
     }
 }
@@ -134,6 +134,8 @@ AUTH__VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
+CORS_ALLOW_ALL_ORIGINS = True
+
 
 CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOW_HEADERS = [
@@ -156,7 +158,8 @@ CORS_ALLOW_METHODS = [
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://localhost:5000",
-    "http://localhost:8000"
+    "http://localhost:8000",
+    "http://192.168.1.101:80","http://178.112.9.252/"
 ]
 
 # Internationalization
@@ -239,6 +242,8 @@ LOGIN_REDIRECT_URL = "/"
 CSRF_COOKIE_NAME = "XSRF-TOKEN"
 CSRF_TRUSTED_ORIGINS = [
     "http://localhost:3000",
+    "http://192.168.1.101:8080",
+"http://178.112.9.252:80"
 ]
 # Local settings for production
 

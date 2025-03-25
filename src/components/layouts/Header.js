@@ -11,7 +11,7 @@ import ProfileIcon from "@material-ui/icons/Person";
 import MailIcon from "@material-ui/icons/Mail";
 import Search from "../../pages/productPages/products/components/Filters/Search";
 import { useDispatch, useSelector, connect } from "react-redux";
-
+import logo from "../../logo.png"
 import Dropdown from "react-dropdown";
 import "react-dropdown/style.css";
 import "./layout.css";
@@ -246,8 +246,8 @@ const Header = (props) => {
             underline={"none"}
           >
             <img
-              src={"https://wenido.com/media/logo.png"}
-              alt="logo png"
+              src={logo}
+              alt="logo"
               width={150}
             />
           </Link>

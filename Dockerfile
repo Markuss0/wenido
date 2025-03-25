@@ -56,7 +56,7 @@ RUN apk update && apk --no-cache add \
 COPY requirements.txt .
 RUN pip install --upgrade pip
 RUN pip install -r requirements.txt 
-
+RUN pip install "django-allauth==0.41.0"
 RUN pip install "PyQt5-sip==12.7.0"
 #RUN pip install psycopg2-binary --user
 #RUN pip install PyQt5==5.14.1

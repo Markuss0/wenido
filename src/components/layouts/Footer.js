@@ -4,7 +4,7 @@ import TwitterIcon from '@material-ui/icons/Twitter';
 import InstagramIcon from '@material-ui/icons/Instagram';
 import Grid from "@material-ui/core/Grid";
 import { useSelector } from "react-redux";
-
+import logo from "../../logo.png"
 
 function Footer(props) {
     const countrycode = useSelector(state => state.lang.countrycode);
@@ -16,7 +16,7 @@ function Footer(props) {
                 <Grid item xs={12} md={12} lg={12} className="bg-gray-200 pt-8 mt-4 flex text-center">
                     <Grid container spacing={2} >
                         <Grid item xs={12} sm={6} md={3} lg={3} style={{ paddingTop: 10, paddingRight: 10 }}>
-                            <img src={"https://wenido.com/media/logo.png"} alt="logo png" width={250}
+                            <img src={logo} alt="logo png" width={250}
                                 className="pl-2" style={{ display: "initial" }} />
                             <p className="pt-3 px-10 font-bold text-gray-700 ">{countrycode === "EN" ? "Contact" : "Kontakt"}</p>
                             <p className="pt-1 px-10 text-gray-700 text-sm">office@wenido.com</p>
