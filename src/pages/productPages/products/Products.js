@@ -87,7 +87,7 @@ const Products = ({ history, location }) => {
         <p className="text-4xl font-bold text-gray-800 text-center  w-full mt-20">
           {countrycode === "EN"
             ? "What do you want to trade?"
-            : "Was möchtest du tauschen?"}
+            : "Was möchtest du tauscdhen?"}
         </p>
       </Grid>
       <Grid

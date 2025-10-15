@@ -101,12 +101,14 @@ def password_reset_token_created(sender, instance, reset_password_token, *args, 
     to_email = reset_password_token.user.email
     token = reset_password_token.key
 
-    from_email = 'wenidofeedback@gmail.com'
-    password = ''
+    from_email = 'noreply@wenido.com'
+    password = ''  # Replace with real password or use env variable
     subject = 'Reset password'
-    body = 'Use this link: http://localhost:3000/reset-password/' + token + ' in order to reset the password'
+    body = 'Use this link: http://localhost:3000/reset-password/' + token + ' to reset your password.'
 
-    server = smtplib.SMTP_SSL('smtp.gmail.com', 465)
+    # World4You uses STARTTLS on port 587
+    server = smtplib.SMTP('smtp.world4you.com', 587)
+    server.starttls()
     server.login(from_email, password)
 
     msg = MIMEMultipart()

@@ -247,6 +247,17 @@ CSRF_TRUSTED_ORIGINS = [
 ]
 # Local settings for production
 
+
+# Email settings for World4You
+DEFAULT_FROM_EMAIL = 'noreply@wenido.com'
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'mail.world4you.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'noreply@wenido.com'
+EMAIL_HOST_ = ''  # Replace or use env variable
+
+
 try:
     from local_settings import *
 except ImportError:

@@ -59,6 +59,7 @@ class ResetPasswordEmailRequestSerializer(serializers.Serializer):
         fields = ['email']
 
 
+
 class LoginSerializer(serializers.ModelSerializer):
     phone_number_or_email = serializers.CharField(validators=[
         RegexValidator(

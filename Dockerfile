@@ -25,54 +25,55 @@ ENV REACT_APP_MAPBOX_API_KEY=$REACT_APP_MAPBOX_API_KEY
 
 # Build the React application and list the build directory contents
 RUN npm run build && ls -alh build 
+# Stage 2: Python backend (Alpine)
 
-# Stage 2: Set Up the Python backend
 FROM python:3.8.0-alpine
 
-# Set environment variables to prevent Python from writing bytecode files and ensure output is not buffered
-ENV PYTHONDONTWRITEBYTECODE 1
-ENV PYTHONUNBUFFERED 1
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
 
-# Define and create the application directory
 ENV APP_HOME=/home/app
 RUN mkdir -p $APP_HOME
 WORKDIR $APP_HOME
 
-# Install system dependencies for building Python packages
+# 🔧 Add required system deps for cffi, cairocffi, bcrypt, psycopg2, etc.
 RUN apk update && apk --no-cache add \
     bash \
     build-base \
     gcc \
-    libgcc \
     musl-dev \
     jpeg-dev \
     zlib-dev \
     postgresql-dev \
     libffi-dev \
-    capstone-dev \
+    openssl-dev \
+    cairo-dev \
+    pango-dev \
+    gdk-pixbuf-dev \
+    pkgconf \
     python3-dev
 
-# Copy requirements file and install Python dependencies
+
+RUN pip install --upgrade pip \
+ && pip install "setuptools<60" "wheel" \
+ && pip install "django-allauth==0.41.0" "PyQt5-sip==12.7.0"    
 COPY requirements.txt .
-RUN pip install --upgrade pip
-RUN pip install -r requirements.txt 
-RUN pip install "django-allauth==0.41.0"
-RUN pip install "PyQt5-sip==12.7.0"
-#RUN pip install psycopg2-binary --user
-#RUN pip install PyQt5==5.14.1
-#RUN pip install -r requirements.txt
 
-# Copy the rest of the application code to the container
+# Upgrade build tools and preinstall cffi so cairocffi's setup can find it
+RUN pip install --upgrade pip setuptools wheel \
+ && pip install "cffi>=1.15.1" \
+ && pip install -r requirements.txt
+
+# (Optional) move extra pins into requirements.txt instead of installing separately
+RUN pip install "django-allauth==0.41.0" "PyQt5-sip==12.7.0"
+
 COPY . $APP_HOME
+#COPY --from=build /tmp/react/build $APP_HOME/dist
 
-# Copy the compiled React frontend from the build stage to the container
-COPY --from=build /tmp/react/build $APP_HOME/dist
+# put built SPA where Nginx/Django are serving from
+COPY --from=build /tmp/react/build $APP_HOME/static/frontend
 
-# Collect static files (specific to Django applications)
-#CMD python manage.py collectstatic --no-input --clear
 
-# Define the entrypoint script to run when the container starts
 ENTRYPOINT ["/home/app/entrypoint.sh"]
-
-# Command to start the Django server
 CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+

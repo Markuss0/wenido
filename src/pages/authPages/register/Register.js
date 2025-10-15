@@ -41,7 +41,9 @@ const Register = () => {
       email,
       password
     };
-    dispatch(register(user, setErrors, resetForm));
+    dispatch(register(user, setErrors, resetForm)).then(() => {
+      console.log("now sending erification mail")
+    })
   };
 
   return (

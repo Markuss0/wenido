@@ -56,29 +56,60 @@ export const login = (user, setErrors, resetForm) => (dispatch, getState) => {
 
 export const register = (user, setErrors, resetForm) => dispatch => {
   dispatch({ type: START_LOADING_BUTTON });
-  axios
+
+  return axios
     .post("/api/auth/register/", user)
     .then(response => {
       dispatch({ type: AUTH_PENDING, payload: response.data });
+      if (resetForm) resetForm();
+      dispatch(addNotif({ message: "Registered" }));
+      console.log("now sending email")
+      // return so caller can await, and so we can chain for error handling
+      return dispatch(sendVerificationEmail(user.email));
+    })
+    .then(() => {
+      dispatch(addNotif({ message: "Verification email sent" }));
+    })
+    .catch(error => {
+      console.log("ERROR: ", error);
+      dispatch({ type: AUTH_FAIL });
+      if (setErrors) setErrors(error.response?.data);
+      else dispatch(login({ ...user, phone_number_or_email: user.email }));
+      // rethrow if you want upstream handlers
+      throw error;
+    })
+    .finally(() => {
       dispatch({ type: STOP_LOADING_BUTTON });
-      if (resetForm)
-        resetForm();
-      dispatch(addNotif({ message: "Verification Email sent." }));
+    });
+};
+
+export const sendVerificationEmail = (email) => dispatch => {
+  dispatch({ type: START_LOADING_BUTTON });
+  console.log("sending email now...")
+  axios
+    .post("/api/auth/sendVerificationEmail/", {email})
+    .then(response => {
+      dispatch({ type: AUTH_PENDING, payload: response.data });
+      dispatch({ type: STOP_LOADING_BUTTON });
+      
+      dispatch(addNotif({ message: "VES." }));
+
+
+
     })
     .catch(error => {
       console.log("ERROR: ", error)
       dispatch({ type: AUTH_FAIL });
-      if (setErrors)
-        setErrors(error.response.data);
-      else{
+      
           console.log("will come")
           // dispatch({ type: TRY_SOCIAL_LOGIN });
-          dispatch(login({...user,phone_number_or_email:user.email}));
-      }
+          
+      
 
       dispatch({ type: STOP_LOADING_BUTTON });
     });
 };
+
 
 export const logout = () => dispatch => {
   dispatch({ type: START_LOADING_UI });

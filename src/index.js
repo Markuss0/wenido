@@ -2,6 +2,7 @@ import React from "react";
 import { render } from "react-dom";
 import { Provider } from "react-redux";
 import "./style.css";
+import './tailwind.output.css';
 
 import store from "./redux/store";
 import App from "./App";

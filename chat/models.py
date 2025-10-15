@@ -1,18 +1,17 @@
 from django.db import models
+from django.contrib.auth.models import User
 from products.models import Product
-# Create your models here.
+
 class Chat(models.Model):
-    product_id = models.IntegerField(default= 0)
+    product = models.ForeignKey(Product, on_delete=models.CASCADE)
     chat_detail = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
-    sender_id = models.IntegerField(default= 0)
-    receiver_id = models.IntegerField(default= 0)
-    is_new = models.BooleanField(default= True)
+    sender = models.ForeignKey(User, on_delete=models.CASCADE, related_name='sent_chats')
+    receivers = models.ManyToManyField(User, related_name='received_chats')
+    is_new = models.BooleanField(default=True)
+
     class Meta:
         ordering = ('-created_at',)
 
     def __str__(self):
-        return str(self.product_id)
-
-    def save(self, *args, **kwargs):
-        super(Chat, self).save(*args, **kwargs)
+        return f"Chat for Product {self.product.id} by {self.sender.username}"
