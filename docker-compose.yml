@@ -8,7 +8,7 @@ services:
         - REACT_APP_MAPBOX_API_KEY=${REACT_APP_MAPBOX_API_KEY}
     command: gunicorn web.wsgi:application --bind 0.0.0.0:8000
     volumes:
-      - static_volume:/home/app/static
+      #- static_volume:/home/app/static
       - media_volume:/home/app/media
     ports:
       - "8080:8000"  # Expose the port to the host machine
