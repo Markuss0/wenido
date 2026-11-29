@@ -80,6 +80,37 @@ Ohne Token ist die Karten-/Adresssuche deaktiviert; Produktformulare können Sta
 React-Variablen sind im Browser sichtbar: keine privaten Schlüssel eintragen.
 Lokale E-Mails erscheinen im Backend-Log statt per SMTP versendet zu werden.
 
+## Private Konfiguration und entfernte Zugangsdaten
+
+Früher veröffentlichte Datenbank-/Mailzugänge und der TLS-Schlüssel dürfen nicht
+wiederverwendet werden. Ihre Entfernung aus aktuellen Dateien ersetzt keine Sperrung
+beim Anbieter und keine Bereinigung älterer Git-Commits.
+
+Die lokale Compose-Umgebung sendet keine SMTP-Mails. Ohne eigenes `SECRET_KEY` erzeugt
+`web.settings_local` für jeden Backendprozess einen zufälligen lokalen Schlüssel;
+Sitzungen können beim Neustart ungültig werden. Ein eigener Schlüssel in der privaten
+Backend-Umgebung kann dies verhindern. Die lokalen Datenbankwerte in `compose.local.yml`
+sind ausschließlich für den isolierten Entwicklungsbetrieb gedacht.
+
+Das historische Server-Setup `docker-compose.yml` ist nicht produktionsreif. Es benötigt
+eine private `.env` auf Basis von `.env.example` und eine private `.env.db` auf Basis von
+`.env.db.example`. `SQL_` und `POSTGRES_` müssen denselben **neuen** Wert
+enthalten. Im Servermodus bricht Django ohne eigenes `SECRET_KEY` ab; `DEBUG` ist dort
+standardmäßig aus. SMTP-Host, Absender und Anmeldedaten werden ausschließlich über die
+private Serverumgebung konfiguriert.
+
+Eigene aktuelle TLS-Dateien werden über `WENIDO_CERTS_DIR` schreibgeschützt eingebunden.
+Private Schlüssel, ausgefüllte Umgebungsdateien und Git-Metadaten werden nicht in den
+historischen Docker-Buildkontext aufgenommen. Beispieldateien enthalten keine Zugänge.
+Die optionale Dummy-Nutzerdatei verwendet synthetische Daten und kein nutzbares ;
+ein eigenes Konto weiterhin mit `createsuperuser` anlegen.
+
+Die Konfigurationsprüfungen benötigen nur Python und keine Datenbank:
+
+```powershell
+python -B -m unittest discover -s tests -p "test_secret_configuration.py"
+```
+
 ## Wichtige Dateien
 
 - `Start-Wenido.cmd` / `Stop-Wenido.cmd`: Windows-Start und -Stopp per Doppelklick.

@@ -1,0 +1,17 @@
+.git
+.env
+.env.*
+certs/
+node_modules/
+myenv/
+.venv/
+venv/
+**/__pycache__/
+**/*.pyc
+**/*.log
+.idea/
+build/
+media/
+output/
+tmp/
+GITHUB_BEWERBUNG_REVIEW.md

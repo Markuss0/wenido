@@ -1,12 +1,8 @@
 [
-
   {
-    "password": "",
-    "first_name": "Bojan",
-    "last_name": "Lovsin",
-    "email": "bojan@blueduck.at",
-    "is_admin": true
-
+    "first_name": "Demo",
+    "last_name": "User",
+    "email": "demo-1@example.invalid",
+    "is_admin": false
   }
-
 ]

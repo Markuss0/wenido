@@ -2,7 +2,6 @@
 from .settings import *
 
 DEBUG = True
-SECRET_KEY = ""
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "backend"]
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 EMAIL_HOST_USER = ""

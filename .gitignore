@@ -171,3 +171,12 @@ sketch
 output/
 tmp/
 .env.db
+
+# Private runtime configuration and key material belong outside Git.
+.env.*
+!.env.example
+!.env.db.example
+/certs/*.key
+/certs/*.pem
+/myenv/
+/GITHUB_BEWERBUNG_REVIEW.md

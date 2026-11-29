@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/2.2/ref/settings/
 """
 
 import os
+from .environment import secret_key_from_environment
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -20,10 +21,10 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # See https://docs.djangoproject.com/en/2.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get("SECRET_KEY", default="foo")
+SECRET_KEY = secret_key_from_environment(os.environ)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = int(os.environ.get("DEBUG", default=1))
+DEBUG = int(os.environ.get("DEBUG", default=0))
 
 ALLOWED_HOSTS = [
     'localhost',
@@ -109,7 +110,7 @@ DATABASES = {
     "default": {
         "ENGINE": os.environ.get("SQL_ENGINE", "django.db.backends.postgresql_psycopg2"),
         "NAME": os.environ.get("SQL_NAME", "wenido"),
-        "USER": os.environ.get("SQL_USER", "bokibl"),
+        "USER": os.environ.get("SQL_USER", "wenido"),
         "": os.environ.get("SQL_", ""),
         "HOST": os.environ.get("SQL_HOST", "db"),  # Use the Docker service name 'db'
         "PORT": os.environ.get("SQL_PORT", "5432"),
@@ -249,12 +250,12 @@ CSRF_TRUSTED_ORIGINS = [
 
 
 # Email settings for World4You
-DEFAULT_FROM_EMAIL = 'noreply@wenido.com'
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "")
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'mail.world4you.com'
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'noreply@wenido.com'
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
 EMAIL_HOST_ = os.environ.get("EMAIL_HOST_", "")
 
 

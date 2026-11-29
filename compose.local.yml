@@ -19,6 +19,7 @@ services:
       dockerfile: Dockerfile.local
     environment:
       DJANGO_SETTINGS_MODULE: web.settings_local
+      SECRET_KEY: ${SECRET_KEY:-}
       SQL_ENGINE: django.db.backends.postgresql_psycopg2
       SQL_NAME: wenido_local
       SQL_USER: wenido_local
