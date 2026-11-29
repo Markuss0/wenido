@@ -16,13 +16,13 @@ app.post('/api/sendVerificationEmail', async (req, res) => {
     const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: {
-        user: 'markus270997@gmail.com',
-        pass: '',
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_,
       },
     });
 
     const mailOptions = {
-      from: 'markus270997@gmail.com',
+      from: process.env.SMTP_USER,
       to: email,
       subject: 'Email Verification',
       text: 'Please verify your email by clicking the following link: https://yourapp.com/verify-email',

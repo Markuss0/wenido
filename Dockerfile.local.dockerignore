@@ -1,0 +1,4 @@
+*
+!Dockerfile.local
+!Dockerfile.local.dockerignore
+!requirements.local.txt

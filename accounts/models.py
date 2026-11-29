@@ -3,15 +3,11 @@ from django.contrib.auth.models import BaseUserManager, AbstractBaseUser
 from django.core.validators import RegexValidator
 from django.dispatch import receiver
 from django_rest_passwordreset.signals import reset_password_token_created
-from smtplib import SMTP
 
 from django.core.mail import send_mail
-import smtplib
 
 from .validators import validate_national_code
 
-from email.mime.multipart import MIMEMultipart
-from email.mime.text import MIMEText
 
 
 class UserMananger(BaseUserManager):
@@ -93,32 +89,11 @@ class User(AbstractBaseUser):
 
 
 
-# reset password signal
-# TODO: send real email in production
+# Use the configured mail backend (console in local development).
 @receiver(reset_password_token_created)
 def password_reset_token_created(sender, instance, reset_password_token, *args, **kwargs):
-
-    to_email = reset_password_token.user.email
-    token = reset_password_token.key
-
-    from_email = 'noreply@wenido.com'
-    password = ''  # Replace with real password or use env variable
-    subject = 'Reset password'
-    body = 'Use this link: http://localhost:3000/reset-password/' + token + ' to reset your password.'
-
-    # World4You uses STARTTLS on port 587
-    server = smtplib.SMTP('smtp.world4you.com', 587)
-    server.starttls()
-    server.login(from_email, password)
-
-    msg = MIMEMultipart()
-    msg['From'] = from_email
-    msg['To'] = to_email
-    msg['Subject'] = subject
-    body = MIMEText(body)
-    msg.attach(body)
-    
-    server.sendmail(from_email, to_email, msg.as_string())
-
-    server.close()
-   
+    from django.conf import settings
+    body = ('Use this link: http://localhost:3000/reset-password/'
+            + reset_password_token.key + ' to reset your password.')
+    send_mail('Reset password', body, settings.DEFAULT_FROM_EMAIL,
+              [reset_password_token.user.email], fail_silently=False)

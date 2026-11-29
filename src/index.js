@@ -7,7 +7,7 @@ import './tailwind.output.css';
 import store from "./redux/store";
 import App from "./App";
 import mapboxgl from 'mapbox-gl/dist/mapbox-gl'
-mapboxgl.accessToken = 'pk.eyJ1IjoibWMxMDBzIiwiYSI6ImNqb2E2ZTF3ODBxa3czd2xldHp1Z2FxbGYifQ.U4oatm5RsTXXHQLz5w66dQ'
+mapboxgl.accessToken = process.env.REACT_APP_MAPBOX_API_KEY || '';
 render(
   <Provider store={store}>
     <App />

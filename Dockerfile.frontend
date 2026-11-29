@@ -1,0 +1,11 @@
+FROM node:24-bookworm-slim
+WORKDIR /app
+COPY package.json package-lock.json .npmrc ./
+RUN npm ci --no-audit --no-fund
+COPY public ./public
+COPY src ./src
+COPY scripts/start-local.cjs ./scripts/start-local.cjs
+COPY tailwind.config.js jsconfig.json ./
+ENV HOST=0.0.0.0 BROWSER=none CI=true
+EXPOSE 3000
+CMD ["npm", "start"]

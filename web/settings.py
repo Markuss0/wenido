@@ -255,7 +255,7 @@ EMAIL_HOST = 'mail.world4you.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'noreply@wenido.com'
-EMAIL_HOST_ = ''  # Replace or use env variable
+EMAIL_HOST_ = os.environ.get("EMAIL_HOST_", "")
 
 
 try:

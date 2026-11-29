@@ -239,13 +239,16 @@ function DisplayPlace(props) {
       );
     }
   };
+  if (!process.env.REACT_APP_MAPBOX_API_KEY) {
+    return <p>Kartenansicht nicht eingerichtet. Bitte einen eigenen Mapbox-Token konfigurieren.</p>;
+  }
   return (
     <ReactMapGL
       {...mapViewport}
       width="100%"
       height="100%"
 
-      mapboxApiAccessToken="pk.eyJ1IjoiZXJuZWJ1dGEiLCJhIjoiY2s2bDVwYTRlMGFwdDNncGE0ZWdjaWZzMCJ9.2PppNmYQsYZ8HDSjEGwjCA"
+      mapboxApiAccessToken={process.env.REACT_APP_MAPBOX_API_KEY || ''}
       mapStyle="mapbox://styles/mapbox/streets-v10"
       markerColor={"red"}
       onViewportChange={setMapViewport}

@@ -1,0 +1,14 @@
+*
+!Dockerfile.frontend
+!Dockerfile.frontend.dockerignore
+!package.json
+!package-lock.json
+!.npmrc
+!public/
+!public/**
+!src/
+!src/**
+!scripts/
+!scripts/start-local.cjs
+!tailwind.config.js
+!jsconfig.json

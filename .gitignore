@@ -45,8 +45,6 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
-web/settings
-web/settings.py
 
 
 # PyInstaller
@@ -170,3 +168,6 @@ thumb
 sketch
 
 # End of https://www.toptal.com/developers/gitignore/api/django,react
+output/
+tmp/
+.env.db

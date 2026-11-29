@@ -22,6 +22,7 @@
     "core-js": "^3.40.0",
     "emailjs-com": "^2.6.4",
     "formik": "^2.1.4",
+    "http-proxy-middleware": "0.19.1",
     "js-cookie": "^3.0.5",
     "mapbox-gl": "^1.11.1",
     "material-table": "^1.69.0",
@@ -40,7 +41,6 @@
     "react-flip-move": "^3.0.4",
     "react-icons": "^4.1.0",
     "react-id-swiper": "^2.4.0",
-    "react-images-upload": "lazargugleta/react-images-upload#mfs",
     "react-map-gl": "^5.2.7",
     "react-medium-image-zoom": "^4.3.1",
     "react-redux": "^7.2.0",
@@ -55,15 +55,20 @@
     "redux": "^4.0.5",
     "redux-thunk": "^2.3.0",
     "swiper": "^5.2.1",
-    "tailwindcss": "^1.4.6",
     "use-react-router": "^1.0.7",
     "yup": "^0.29.1"
   },
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17"
+  },
   "scripts": {
-    "build:tailwind": "tailwindcss build src/tailwind.css -o src/tailwind.output.css",
+    "build:tailwind": "node node_modules/tailwindcss/lib/cli.js -i src/tailwind.css -o src/tailwind.output.css",
     "prestart": "npm run build:tailwind",
-    "start": "export NODE_OPTIONS=--openssl-legacy-provider && react-scripts start",
-    "build": "react-scripts build",
+    "start": "node scripts/start-local.cjs",
+    "prebuild": "npm run build:tailwind",
+    "build": "node scripts/start-local.cjs build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },

@@ -42,7 +42,11 @@ export default class AutocompletePlace extends Component {
         }
         axios.defaults.xsrfHeaderName = null;
         axios.defaults.withCredentials = null;
-        const apikey = 'pk.eyJ1IjoibXNjOTciLCJhIjoiY2x5MjJvaDc2MHlnaDJscXVnNHhtbTVyMSJ9.Ohu8aQqK3CRC_4PnQg7B5Q'
+        const apikey = process.env.REACT_APP_MAPBOX_API_KEY;
+        if (!apikey) {
+            this.setState({ results: [], isLoading: false });
+            return;
+        }
         axios.get(`https://api.mapbox.com/geocoding/v5/mapbox.places/${this.state.search}.json?access_token=${apikey}`)
             .then(response => {
                 this.setState({
