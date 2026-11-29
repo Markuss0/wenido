@@ -1,0 +1,7 @@
+FROM python:3.8-slim-bullseye
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY requirements.local.txt /tmp/requirements.local.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.local.txt
+# Source code is mounted by compose.local.yml.
+CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
